@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnippetVault - Code Snippet Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SnippetVault</h1>
+            <p>Manage your code snippets efficiently</p>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <h3>Add New Snippet</h3>
+                <form id="snippet-form">
+                    <input type="text" id="title" placeholder="Snippet title" required>
+                    <select id="language">
+                        <option value="javascript">JavaScript</option>
+                        <option value="python">Python</option>
+                        <option value="html">HTML</option>
+                        <option value="css">CSS</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <textarea id="code" placeholder="Paste your code here..." required></textarea>
+                    <input type="text" id="tags" placeholder="Tags (comma separated)">
+                    <button type="submit">Save Snippet</button>
+                </form>
+            </div>
+
+            <div class="content">
+                <div class="search-bar">
+                    <input type="text" id="search" placeholder="Search snippets...">
+                    <select id="filter-language">
+                        <option value="">All Languages</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="python">Python</option>
+                        <option value="html">HTML</option>
+                        <option value="css">CSS</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div id="snippets-container">
+                    <!-- Snippets will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
