@@ -184,3 +184,61 @@ header p {
     font-style: italic;
     padding: 50px;
 }
+
+/* Syntax highlighting styles */
+.keyword {
+    color: #0077aa;
+    font-weight: bold;
+}
+
+.string {
+    color: #669900;
+}
+
+.comment {
+    color: #999999;
+    font-style: italic;
+}
+
+.literal {
+    color: #cc6600;
+}
+
+.html-tag {
+    color: #0077aa;
+}
+
+.css-property {
+    color: #0077aa;
+}
+
+.css-bracket {
+    color: #333;
+    font-weight: bold;
+}
+
+/* Copy button for snippets */
+.copy-btn {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8em;
+    margin-left: 10px;
+}
+
+.copy-btn:hover {
+    background: #229954;
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        flex-direction: column;
+    }
+
+    .search-bar {
+        flex-direction: column;
+    }
+}

@@ -51,6 +51,24 @@ class SnippetManager {
         document.getElementById('snippet-form').reset();
     }
 
+    copySnippet(id) {
+        const snippet = this.snippets.find(s => s.id === id);
+        if (snippet) {
+            navigator.clipboard.writeText(snippet.code).then(() => {
+                alert('Code copied to clipboard!');
+            }).catch(() => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = snippet.code;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('Code copied to clipboard!');
+            });
+        }
+    }
+
     deleteSnippet(id) {
         if (confirm('Are you sure you want to delete this snippet?')) {
             this.snippets = this.snippets.filter(snippet => snippet.id !== id);
@@ -100,15 +118,51 @@ class SnippetManager {
                     <span class="snippet-title">${this.escapeHtml(snippet.title)}</span>
                     <div>
                         <span class="snippet-language">${snippet.language}</span>
+                        <button class="copy-btn" onclick="app.copySnippet(${snippet.id})">Copy</button>
                         <button class="delete-btn" onclick="app.deleteSnippet(${snippet.id})">Delete</button>
                     </div>
                 </div>
-                <div class="snippet-code">${this.escapeHtml(snippet.code)}</div>
+                <div class="snippet-code ${snippet.language}">${this.highlightCode(snippet.code, snippet.language)}</div>
                 <div class="snippet-tags">
                     ${snippet.tags.map(tag => `<span class="tag">${this.escapeHtml(tag)}</span>`).join('')}
                 </div>
             </div>
         `).join('');
+    }
+
+    highlightCode(code, language) {
+        let highlighted = this.escapeHtml(code);
+
+        // Basic syntax highlighting for common languages
+        switch(language) {
+            case 'javascript':
+                highlighted = highlighted
+                    .replace(/\b(function|const|let|var|if|else|for|while|return|class|extends|import|export|from|async|await)\b/g, '<span class="keyword">$1</span>')
+                    .replace(/\b(true|false|null|undefined)\b/g, '<span class="literal">$1</span>')
+                    .replace(/(\/\/.*$)/gm, '<span class="comment">$1</span>')
+                    .replace(/(['"`])(.*?)\1/g, '<span class="string">$1$2$1</span>');
+                break;
+            case 'python':
+                highlighted = highlighted
+                    .replace(/\b(def|class|if|else|elif|for|while|return|import|from|as|try|except|finally|with|lambda|pass|break|continue)\b/g, '<span class="keyword">$1</span>')
+                    .replace(/\b(True|False|None)\b/g, '<span class="literal">$1</span>')
+                    .replace(/(#.*$)/gm, '<span class="comment">$1</span>')
+                    .replace(/(['"`])(.*?)\1/g, '<span class="string">$1$2$1</span>');
+                break;
+            case 'html':
+                highlighted = highlighted
+                    .replace(/(&lt;\/?[^&gt;]+&gt;)/g, '<span class="html-tag">$1</span>')
+                    .replace(/(&lt;!--.*?--&gt;)/g, '<span class="comment">$1</span>');
+                break;
+            case 'css':
+                highlighted = highlighted
+                    .replace(/([a-zA-Z-]+)(\s*:\s*)/g, '<span class="css-property">$1</span>$2')
+                    .replace(/(\/\*.*?\*\/)/g, '<span class="comment">$1</span>')
+                    .replace(/(\{|\})/g, '<span class="css-bracket">$1</span>');
+                break;
+        }
+
+        return highlighted;
     }
 
     escapeHtml(text) {
