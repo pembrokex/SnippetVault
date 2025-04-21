@@ -85,6 +85,36 @@ header p {
     background: #2980b9;
 }
 
+.import-export {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.import-export h4 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.import-export button, .import-btn {
+    display: block;
+    width: 100%;
+    background: #95a5a6;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 10px;
+    text-align: center;
+    transition: background 0.3s;
+}
+
+.import-export button:hover, .import-btn:hover {
+    background: #7f8c8d;
+}
+
 .content {
     flex: 2;
 }

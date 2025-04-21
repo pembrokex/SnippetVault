@@ -13,10 +13,14 @@ class SnippetManager {
         const form = document.getElementById('snippet-form');
         const searchInput = document.getElementById('search');
         const filterSelect = document.getElementById('filter-language');
+        const exportBtn = document.getElementById('export-btn');
+        const importFile = document.getElementById('import-file');
 
         form.addEventListener('submit', (e) => this.handleSubmit(e));
         searchInput.addEventListener('input', () => this.filterSnippets());
         filterSelect.addEventListener('change', () => this.filterSnippets());
+        exportBtn.addEventListener('click', () => this.exportSnippets());
+        importFile.addEventListener('change', (e) => this.importSnippets(e));
     }
 
     handleSubmit(e) {
@@ -163,6 +167,61 @@ class SnippetManager {
         }
 
         return highlighted;
+    }
+
+    exportSnippets() {
+        const dataStr = JSON.stringify(this.snippets, null, 2);
+        const dataBlob = new Blob([dataStr], {type: 'application/json'});
+
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(dataBlob);
+        link.download = `snippets_${new Date().toISOString().split('T')[0]}.json`;
+        link.click();
+    }
+
+    importSnippets(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            try {
+                const importedSnippets = JSON.parse(e.target.result);
+
+                if (!Array.isArray(importedSnippets)) {
+                    alert('Invalid file format. Please select a valid snippets JSON file.');
+                    return;
+                }
+
+                // Validate snippet structure
+                const validSnippets = importedSnippets.filter(snippet =>
+                    snippet.title && snippet.code && snippet.language
+                );
+
+                if (validSnippets.length === 0) {
+                    alert('No valid snippets found in the file.');
+                    return;
+                }
+
+                // Assign new IDs to prevent conflicts
+                validSnippets.forEach(snippet => {
+                    snippet.id = Date.now() + Math.random();
+                    snippet.createdAt = snippet.createdAt || new Date().toISOString();
+                    snippet.tags = snippet.tags || [];
+                });
+
+                this.snippets = [...this.snippets, ...validSnippets];
+                this.saveToStorage();
+                this.renderSnippets();
+
+                alert(`Successfully imported ${validSnippets.length} snippets!`);
+            } catch (error) {
+                alert('Error reading file. Please make sure it\'s a valid JSON file.');
+            }
+        };
+
+        reader.readAsText(file);
+        event.target.value = ''; // Reset file input
     }
 
     escapeHtml(text) {
