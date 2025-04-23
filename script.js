@@ -1,7 +1,33 @@
 class SnippetManager {
     constructor() {
         this.snippets = JSON.parse(localStorage.getItem('snippets')) || [];
+        if (this.snippets.length === 0) {
+            this.loadSampleData();
+        }
         this.init();
+    }
+
+    loadSampleData() {
+        const samples = [
+            {
+                id: 1,
+                title: "Array Map Example",
+                language: "javascript",
+                code: "const numbers = [1, 2, 3, 4, 5];\nconst doubled = numbers.map(n => n * 2);\nconsole.log(doubled); // [2, 4, 6, 8, 10]",
+                tags: ["array", "map", "es6"],
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 2,
+                title: "Python List Comprehension",
+                language: "python",
+                code: "# Create a list of squares\nsquares = [x**2 for x in range(10)]\nprint(squares)  # [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]",
+                tags: ["list", "comprehension", "loop"],
+                createdAt: new Date().toISOString()
+            }
+        ];
+        this.snippets = samples;
+        this.saveToStorage();
     }
 
     init() {
