@@ -47,6 +47,22 @@ class SnippetManager {
         filterSelect.addEventListener('change', () => this.filterSnippets());
         exportBtn.addEventListener('click', () => this.exportSnippets());
         importFile.addEventListener('change', (e) => this.importSnippets(e));
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey) {
+                switch(e.key) {
+                    case 's':
+                        e.preventDefault();
+                        document.getElementById('title').focus();
+                        break;
+                    case 'f':
+                        e.preventDefault();
+                        document.getElementById('search').focus();
+                        break;
+                }
+            }
+        });
     }
 
     handleSubmit(e) {
